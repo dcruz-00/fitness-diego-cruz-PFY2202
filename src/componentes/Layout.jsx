@@ -1,4 +1,5 @@
 import { NavLink, Outlet } from 'react-router'
+import { usePlan } from '../plan/contexto.js'
 
 function claseEnlace({ isActive }) {
   const base = 'rounded-lg px-3 py-2 text-sm font-medium transition-colors'
@@ -8,6 +9,8 @@ function claseEnlace({ isActive }) {
 }
 
 export default function Layout() {
+  const { plan } = usePlan()
+
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
       <header className="border-b border-slate-200 bg-white">
@@ -19,6 +22,10 @@ export default function Layout() {
           <nav aria-label="Principal" className="flex gap-2">
             <NavLink to="/" end className={claseEnlace}>
               Entrenamientos
+            </NavLink>
+            <NavLink to="/plan" className={claseEnlace}>
+              Mi plan{' '}
+              <span className="ml-1 rounded-full bg-black/10 px-1.5 text-xs">{plan.length}</span>
             </NavLink>
           </nav>
         </div>

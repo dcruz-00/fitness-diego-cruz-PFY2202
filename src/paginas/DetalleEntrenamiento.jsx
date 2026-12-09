@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router'
+import BotonPlan from '../componentes/BotonPlan.jsx'
 import Cargando from '../componentes/Cargando.jsx'
 import DetallesGraphql from '../componentes/DetallesGraphql.jsx'
 import EtiquetaCategoria from '../componentes/EtiquetaCategoria.jsx'
@@ -38,6 +39,7 @@ export default function DetalleEntrenamiento() {
             <EtiquetaCategoria categoria={datos.categoria} />
           </div>
           <p className="text-slate-600">Duración: {formatearDuracion(datos.duracion)}</p>
+          <BotonPlan entrenamiento={datos} />
         </header>
         <DetallesGraphql id={datos.id} />
       </article>

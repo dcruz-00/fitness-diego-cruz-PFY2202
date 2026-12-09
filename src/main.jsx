@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 import App from './App.jsx'
 import { crearClienteGraphql } from './graphql/cliente.js'
+import ProveedorPlan from './plan/ProveedorPlan.jsx'
 import './index.css'
 
 // Inicia MSW antes de montar la app para que las primeras peticiones
@@ -21,9 +22,11 @@ function montarApp() {
   createRoot(document.getElementById('root')).render(
     <StrictMode>
       <ApolloProvider client={crearClienteGraphql()}>
-        <BrowserRouter>
-          <App />
-        </BrowserRouter>
+        <ProveedorPlan>
+          <BrowserRouter>
+            <App />
+          </BrowserRouter>
+        </ProveedorPlan>
       </ApolloProvider>
     </StrictMode>,
   )
