@@ -1,4 +1,5 @@
 import { delay, http, HttpResponse } from 'msw'
+import { graphql } from 'msw/graphql'
 import { buscarEntrenamiento, entrenamientos, resumenEntrenamiento } from './datos.js'
 
 // API REST simulada: listado y resumen de entrenamientos.
@@ -18,4 +19,29 @@ export const handlersRest = [
   }),
 ]
 
-export const handlers = [...handlersRest]
+// API GraphQL simulada: detalle con ejercicios, repeticiones y calorías.
+export const apiGraphql = graphql.link('/graphql')
+
+export const handlersGraphql = [
+  apiGraphql.query('DetalleEntrenamiento', async ({ variables }) => {
+    await delay()
+    const entrenamiento = buscarEntrenamiento(variables.id)
+    return HttpResponse.json({
+      data: {
+        entrenamiento: entrenamiento
+          ? {
+              __typename: 'Entrenamiento',
+              id: entrenamiento.id,
+              calorias: entrenamiento.calorias,
+              ejercicios: entrenamiento.ejercicios.map((ejercicio) => ({
+                __typename: 'Ejercicio',
+                ...ejercicio,
+              })),
+            }
+          : null,
+      },
+    })
+  }),
+]
+
+export const handlers = [...handlersRest, ...handlersGraphql]

@@ -1,7 +1,9 @@
+import { ApolloProvider } from '@apollo/client/react'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 import App from './App.jsx'
+import { crearClienteGraphql } from './graphql/cliente.js'
 import './index.css'
 
 // Inicia MSW antes de montar la app para que las primeras peticiones
@@ -18,9 +20,11 @@ async function iniciarApiSimulada() {
 function montarApp() {
   createRoot(document.getElementById('root')).render(
     <StrictMode>
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
+      <ApolloProvider client={crearClienteGraphql()}>
+        <BrowserRouter>
+          <App />
+        </BrowserRouter>
+      </ApolloProvider>
     </StrictMode>,
   )
 }

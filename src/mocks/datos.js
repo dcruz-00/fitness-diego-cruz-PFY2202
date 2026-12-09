@@ -4,14 +4,14 @@
 export const entrenamientos = [
   {
     id: '1',
-    titulo: 'Carrera por intervalos',
+    titulo: 'Circuito cardio',
     duracion: 30,
     categoria: 'cardio',
     calorias: 320,
     ejercicios: [
-      { nombre: 'Trote suave de calentamiento', series: 1, repeticiones: 1 },
-      { nombre: 'Sprint de 30 segundos', series: 8, repeticiones: 1 },
-      { nombre: 'Caminata de recuperación', series: 8, repeticiones: 1 },
+      { nombre: 'Burpees', series: 4, repeticiones: 10 },
+      { nombre: 'Escaladores', series: 4, repeticiones: 20 },
+      { nombre: 'Saltos de tijera', series: 4, repeticiones: 30 },
     ],
   },
   {
@@ -22,7 +22,7 @@ export const entrenamientos = [
     calorias: 250,
     ejercicios: [
       { nombre: 'Saltos de cuerda', series: 5, repeticiones: 60 },
-      { nombre: 'Jumping jacks', series: 4, repeticiones: 30 },
+      { nombre: 'Saltos al cajón', series: 4, repeticiones: 10 },
       { nombre: 'Rodillas al pecho', series: 4, repeticiones: 20 },
     ],
   },
@@ -60,20 +60,20 @@ export const entrenamientos = [
     calorias: 140,
     ejercicios: [
       { nombre: 'Saludo al sol', series: 3, repeticiones: 5 },
-      { nombre: 'Postura del perro boca abajo', series: 3, repeticiones: 1 },
-      { nombre: 'Postura del niño', series: 2, repeticiones: 1 },
+      { nombre: 'Gato-vaca', series: 3, repeticiones: 10 },
+      { nombre: 'Guerrero I por lado', series: 2, repeticiones: 5 },
     ],
   },
   {
     id: '6',
-    titulo: 'Estiramiento después de correr',
+    titulo: 'Movilidad después de correr',
     duracion: 15,
     categoria: 'flexibilidad',
     calorias: 60,
     ejercicios: [
-      { nombre: 'Estiramiento de cuádriceps', series: 2, repeticiones: 2 },
-      { nombre: 'Estiramiento de isquiotibiales', series: 2, repeticiones: 2 },
-      { nombre: 'Estiramiento de pantorrillas', series: 2, repeticiones: 2 },
+      { nombre: 'Estocada con giro de torso', series: 2, repeticiones: 8 },
+      { nombre: 'Círculos de cadera', series: 2, repeticiones: 10 },
+      { nombre: 'Balanceo de piernas', series: 2, repeticiones: 12 },
     ],
   },
   {
@@ -83,19 +83,19 @@ export const entrenamientos = [
     categoria: 'core',
     calorias: 150,
     ejercicios: [
-      { nombre: 'Plancha frontal', series: 3, repeticiones: 1 },
+      { nombre: 'Crunch abdominal', series: 3, repeticiones: 20 },
       { nombre: 'Abdominales bicicleta', series: 3, repeticiones: 20 },
       { nombre: 'Elevación de piernas', series: 3, repeticiones: 12 },
     ],
   },
   {
     id: '8',
-    titulo: 'Plancha y estabilidad',
+    titulo: 'Estabilidad del core',
     duracion: 25,
     categoria: 'core',
     calorias: 170,
     ejercicios: [
-      { nombre: 'Plancha lateral', series: 3, repeticiones: 2 },
+      { nombre: 'Plancha con toque de hombros', series: 3, repeticiones: 16 },
       { nombre: 'Bird dog', series: 3, repeticiones: 12 },
       { nombre: 'Dead bug', series: 3, repeticiones: 12 },
     ],
