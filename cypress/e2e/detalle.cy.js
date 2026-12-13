@@ -25,4 +25,44 @@ describe('Detalle de un entrenamiento', () => {
     cy.location('pathname').should('eq', '/')
     cy.get('main h3').should('have.length', 8)
   })
+
+  it('abre un entrenamiento desde un enlace directo', () => {
+    cy.visit('/entrenamientos/3')
+
+    cy.contains('h2', 'Fuerza tren superior')
+    cy.contains('Duración: 45 min')
+    cy.contains('Calorías estimadas: 280 kcal')
+    cy.get('main ol li').should('have.length', 4)
+
+    cy.contains('a', '← Volver a entrenamientos').click()
+    cy.get('main h3').should('have.length', 8)
+  })
+
+  it('muestra el error de la API GraphQL y se recupera con Reintentar', () => {
+    cy.visit('/plan')
+    cy.window()
+      .its('msw')
+      .then(({ worker, apiGraphql, HttpResponse }) => {
+        worker.use(
+          apiGraphql.query('DetalleEntrenamiento', () =>
+            HttpResponse.json({ errors: [{ message: 'Servicio de ejercicios en mantención' }] }),
+          ),
+        )
+      })
+
+    cy.contains('nav a', 'Entrenamientos').click()
+    cy.contains('a', 'Cuerda y saltos').click()
+
+    cy.contains('[role="alert"]', 'No pudimos cargar los ejercicios').should(
+      'contain',
+      'Servicio de ejercicios en mantención',
+    )
+    // El resumen de la API REST se muestra aunque falle GraphQL.
+    cy.contains('h2', 'Cuerda y saltos')
+
+    cy.window().its('msw.worker').invoke('resetHandlers')
+    cy.contains('button', 'Reintentar').click()
+    cy.contains('Calorías estimadas: 250 kcal')
+    cy.get('[role="alert"]').should('not.exist')
+  })
 })

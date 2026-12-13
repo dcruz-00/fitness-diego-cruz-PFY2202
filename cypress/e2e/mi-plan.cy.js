@@ -28,4 +28,25 @@ describe('Mi plan', () => {
     cy.contains('1 de 1 completados')
     cy.contains('nav a', 'Mi plan').should('contain', '1')
   })
+
+  it('se usa en un teléfono: una columna y sin desplazamiento horizontal', () => {
+    cy.viewport('iphone-x')
+    cy.visit('/')
+
+    cy.get('main ul > li')
+      .should('have.length', 8)
+      .then((tarjetas) => {
+        const izquierda = (indice) => tarjetas[indice].getBoundingClientRect().left
+        expect(izquierda(1)).to.eq(izquierda(0))
+      })
+    cy.document().its('documentElement.scrollWidth').should('be.lte', 375)
+
+    cy.contains('a', 'Core en 20 minutos').click()
+    cy.contains('Calorías estimadas: 150 kcal')
+    cy.contains('button', 'Agregar a mi plan').click()
+    cy.contains('nav a', 'Mi plan').click()
+    cy.contains('label', 'Core en 20 minutos').find('input').check()
+    cy.contains('1 de 1 completados')
+    cy.document().its('documentElement.scrollWidth').should('be.lte', 375)
+  })
 })
