@@ -1,5 +1,7 @@
 # Pulso · Seguimiento de entrenamientos
 
+[![Calidad](https://github.com/dcruz-00/fitness-diego-cruz-PFY2202/actions/workflows/calidad.yml/badge.svg)](https://github.com/dcruz-00/fitness-diego-cruz-PFY2202/actions/workflows/calidad.yml)
+
 Aplicación React para registrar y seguir planes de ejercicio. Lista entrenamientos desde una **API REST simulada** y muestra los detalles de cada uno (ejercicios, repeticiones y calorías) desde una **API GraphQL simulada**. Ambas APIs se simulan con **MSW**.
 
 Actividad sumativa de la semana 8 de Desarrollo Frontend II (PFY2202), forma B: *Desarrollando componentes frontend con calidad en el código*.
@@ -14,10 +16,10 @@ Actividad sumativa de la semana 8 de Desarrollo Frontend II (PFY2202), forma B: 
 | Listar entrenamientos y ver el detalle de cada uno | `src/paginas/ListaEntrenamientos.jsx` y `src/paginas/DetalleEntrenamiento.jsx` |
 | Registrar y seguir el plan de ejercicio | `src/paginas/MiPlan.jsx` (agregar, marcar completado, quitar; se guarda en `localStorage`) |
 | Linting | ESLint 10 con reglas propias (`eslint.config.js`) |
-| Pruebas unitarias con Jest + React Testing Library | 12 archivos `*.test.js(x)` en `src/`, 65 pruebas |
+| Pruebas unitarias con Jest + React Testing Library | 14 archivos `*.test.js(x)` en `src/`, 72 pruebas |
 | MSW para todas las integraciones con el backend | Los mismos handlers sirven al navegador (`msw/browser`) y a Jest (`msw/node`) |
-| Cobertura ≥ 70 % en Stmts, Funcs y Lines | 100 % · 100 % · 100 % (umbral de 70 % configurado en `jest.config.js`) |
-| Cypress con al menos 4 pruebas E2E | `cypress/e2e/` (4 pruebas) |
+| Cobertura ≥ 70 % en Stmts, Funcs y Lines (90 % para CL según la pauta) | 100 % · 100 % · 100 %. Jest falla si baja del **90 %** (`coverageThreshold` en `jest.config.js`); reporte versionado en `docs/cobertura/` |
+| Cypress con al menos 4 pruebas E2E | `cypress/e2e/`: 9 pruebas en 4 archivos |
 
 ## Cómo ejecutar
 
@@ -34,7 +36,8 @@ npm run dev            # http://localhost:5173
 | `npm run build` / `npm run preview` | Compila y sirve la versión de producción |
 | `npm run lint` / `npm run lint:fix` | Revisa (y corrige lo automático) con ESLint |
 | `npm test` | Pruebas unitarias y de integración con Jest |
-| `npm run test:coverage` | Pruebas con reporte de cobertura (`coverage/index.html`) |
+| `npm run test:coverage` | Pruebas con reporte de cobertura (`coverage/index.html`); falla bajo 90 % |
+| `npm run cobertura:guardar` | Actualiza el reporte versionado en `docs/cobertura/` |
 | `npm run test:e2e` | Levanta `npm run dev` y ejecuta Cypress sin interfaz |
 | `npm run cy:open` | Abre Cypress con interfaz (con `npm run dev` corriendo) |
 
@@ -83,16 +86,19 @@ Si el entrenamiento no existe, `entrenamiento` es `null`.
 
 ```
 src/
-├── api/          cliente HTTP para la API REST (ErrorApi con mensaje y código)
+├── api/          cliente HTTP para la API REST y mensajes de error compartidos con GraphQL
 ├── componentes/  piezas de interfaz (tarjeta, filtro, ejercicios, errores, carga…)
-├── graphql/      cliente de Apollo, consulta y traducción de errores
+├── graphql/      cliente de Apollo, consulta y traducción de errores de Apollo
 ├── hooks/        usePeticion (useState + useEffect, con reintento y cancelación)
-├── mocks/        datos, handlers de MSW, worker (navegador) y servidor (Jest)
+├── mocks/        datos, handlers de MSW, arranque, worker (navegador) y servidor (Jest)
 ├── paginas/      Lista, Detalle, Mi plan y Página no encontrada
 ├── plan/         reductor, contexto, proveedor y almacenamiento del plan
 ├── pruebas/      configuración de Jest y función para renderizar la app
 └── utilidades/   formato de duración, categorías y cantidades
 cypress/e2e/      pruebas E2E
+docs/cobertura/   reporte de cobertura versionado
+scripts/          guardar-cobertura.js (actualiza ese reporte)
+.github/workflows/ revisión automática en GitHub Actions
 ```
 
 ## Linting con ESLint
@@ -130,6 +136,7 @@ Las pruebas usan las **mismas** respuestas simuladas que el navegador; para los 
 | --- | --- |
 | `utilidades/formato.test.js` | Formato de duración, nombres de categoría y singular/plural |
 | `api/cliente.test.js` | Respuesta correcta, 404, 500, sin conexión y cancelación |
+| `api/mensajes.test.js` | Mensajes de error por código HTTP |
 | `hooks/usePeticion.test.jsx` | Carga, error, reintento, cambio de ruta y cancelación al desmontar |
 | `plan/reductor.test.js` | Agregar (sin duplicar), quitar, marcar completado y acción inválida |
 | `plan/almacenamiento.test.js` | Lectura y escritura en `localStorage`, datos dañados y cuota llena |
@@ -140,6 +147,7 @@ Las pruebas usan las **mismas** respuestas simuladas que el navegador; para los 
 | `paginas/MiPlan.test.jsx` | Plan vacío, agregar y quitar, completar, avance, recuperar lo guardado |
 | `App.test.jsx` | Navegación principal y ruta desconocida |
 | `mocks/handlers.test.js` | Contrato de las APIs simuladas (campos REST, 404, GraphQL y `null`) |
+| `mocks/arranque.test.js` | Inicio del worker de MSW, acceso para Cypress solo en desarrollo y montaje aunque MSW falle |
 
 ### Cobertura
 
@@ -149,9 +157,15 @@ npm run test:coverage
 
 | Stmts | Branch | Funcs | Lines |
 | --- | --- | --- | --- |
-| 100 % | 98,91 % | 100 % | 100 % |
+| 100 % | 98,97 % | 100 % | 100 % |
 
-Se excluyen `src/main.jsx` y `src/mocks/browser.js`, que solo corren en el navegador. La única rama sin cubrir es el mensaje de respaldo de `graphql/errores.js` para un error GraphQL que llega sin mensajes, caso que esta app no produce.
+Cómo comprobarla sin depender de este README:
+
+- **Umbral en Jest:** `coverageThreshold` en `jest.config.js` exige 90 % de sentencias, funciones y líneas. Si la cobertura baja de eso, `npm run test:coverage` termina con error.
+- **Reporte versionado:** `docs/cobertura/reporte.txt`, con la tabla de Jest por archivo. Se actualiza con `npm run cobertura:guardar` (`scripts/guardar-cobertura.js`), que también falla si la cobertura baja del 90 %.
+- **GitHub Actions:** el workflow *Calidad* corre la cobertura en cada push y guarda el reporte HTML completo como artefacto (`reporte-cobertura`).
+
+Se excluyen `src/main.jsx` (solo monta React en el navegador) y `src/mocks/browser.js` (crea el worker de MSW del navegador). El arranque de MSW y el respaldo cuando no logra iniciar están en `src/mocks/arranque.js`, que sí tiene pruebas. La única rama sin cubrir es el mensaje de respaldo de `graphql/errores.js` para un error GraphQL que llega sin mensajes, caso que esta app no produce.
 
 ![Reporte de cobertura de Jest](docs/capturas/cobertura-jest.png)
 
@@ -164,12 +178,14 @@ Se excluyen `src/main.jsx` y `src/mocks/browser.js`, que solo corren en el naveg
 
 `cypress.config.js` usa `baseUrl` http://localhost:5173. MSW funciona en el navegador igual que en desarrollo, así que Cypress prueba la app completa con las APIs simuladas. Los selectores usan textos visibles y la estructura de la página, como lo haría un usuario. Cypress limpia `localStorage` entre pruebas, así que cada una parte con el plan vacío.
 
-| Archivo | Flujo del usuario |
+Para probar los errores sin agregar controles a la interfaz, en desarrollo (`npm run dev`) MSW queda disponible en `window.msw` (ver `src/mocks/arranque.js`; en producción no existe). La prueba hace fallar una API con `worker.use(...)`, comprueba el mensaje y, antes de presionar *Reintentar*, vuelve a los handlers normales con `worker.resetHandlers()`.
+
+| Archivo | Pruebas |
 | --- | --- |
-| `listado.cy.js` | Ve los 8 entrenamientos con duración y categoría, filtra por Fuerza (2) y vuelve a Todas |
-| `detalle.cy.js` | Abre *Piernas y glúteos*: duración, categoría, 300 kcal y 4 ejercicios; vuelve atrás con el filtro intacto y con el enlace de regreso |
-| `mi-plan.cy.js` | Agrega dos entrenamientos, marca uno como completado (1 de 2), recarga la página y el avance sigue; quita otro |
-| `rutas.cy.js` | Entrenamiento inexistente (404) y ruta desconocida, con regreso al listado |
+| `listado.cy.js` | 1) Ve los 8 entrenamientos con duración y categoría, filtra por Fuerza (2) y vuelve a Todas. 2) La API REST responde 500, aparece el error y *Reintentar* recupera el listado |
+| `detalle.cy.js` | 1) Abre *Piernas y glúteos*: duración, categoría, 300 kcal y 4 ejercicios; vuelve atrás con el filtro intacto. 2) Enlace directo a `/entrenamientos/3`. 3) La API GraphQL falla: el resumen REST sigue visible y *Reintentar* carga los ejercicios |
+| `mi-plan.cy.js` | 1) Agrega dos entrenamientos, marca uno como completado, recarga la página y el avance sigue; quita otro. 2) Vista móvil (iPhone X, 375 px): una columna, sin desplazamiento horizontal, y el plan se usa igual |
+| `rutas.cy.js` | 1) Entrenamiento inexistente (404) con regreso al listado. 2) Ruta desconocida con regreso al listado |
 
 ```bash
 npm run test:e2e
@@ -178,6 +194,17 @@ npm run test:e2e
 Si npm tiene bloqueados los scripts de instalación, el binario de Cypress no se descarga solo; en ese caso: `npx cypress install`.
 
 ![Resultado de las pruebas E2E](docs/capturas/cypress-resultado.png)
+
+## Revisión automática (GitHub Actions)
+
+`.github/workflows/calidad.yml` corre en cada push a `main` y en cada pull request:
+
+| Job | Qué hace |
+| --- | --- |
+| ESLint y Jest con cobertura | `npm run lint` y `npm run test:coverage` (falla bajo 90 %); guarda el reporte HTML como artefacto |
+| Cypress (E2E) | Levanta `npm run dev` y ejecuta las 9 pruebas E2E; si alguna falla, guarda las capturas |
+
+El estado del último push se ve en el distintivo al inicio de este README y en la pestaña *Actions* del repositorio.
 
 ## Tecnologías
 
