@@ -4,19 +4,9 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 import App from './App.jsx'
 import { crearClienteGraphql } from './graphql/cliente.js'
+import { arrancarApp, iniciarApiSimulada } from './mocks/arranque.js'
 import ProveedorPlan from './plan/ProveedorPlan.jsx'
 import './index.css'
-
-// Inicia MSW antes de montar la app para que las primeras peticiones
-// ya lleguen a la API simulada.
-async function iniciarApiSimulada() {
-  const { worker } = await import('./mocks/browser.js')
-  await worker.start({
-    onUnhandledFrame: 'bypass',
-    quiet: import.meta.env.PROD,
-    serviceWorker: { url: `${import.meta.env.BASE_URL}mockServiceWorker.js` },
-  })
-}
 
 function montarApp() {
   createRoot(document.getElementById('root')).render(
@@ -32,6 +22,16 @@ function montarApp() {
   )
 }
 
-iniciarApiSimulada()
-  .catch((error) => console.error('No se pudo iniciar la API simulada:', error))
-  .finally(montarApp)
+// MSW se inicia antes de montar la app para que las primeras peticiones
+// ya lleguen a la API simulada.
+arrancarApp({
+  iniciarApi: async () => {
+    const { worker } = await import('./mocks/browser.js')
+    await iniciarApiSimulada(worker, {
+      baseUrl: import.meta.env.BASE_URL,
+      silencioso: import.meta.env.PROD,
+      exponerEnVentana: import.meta.env.DEV,
+    })
+  },
+  montar: montarApp,
+})
