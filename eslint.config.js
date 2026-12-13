@@ -37,7 +37,7 @@ export default defineConfig([
 
   // Archivos de configuración que corren en Node
   {
-    files: ['*.config.{js,cjs}', 'babel.config.cjs'],
+    files: ['*.config.{js,cjs}', 'babel.config.cjs', 'scripts/**/*.js'],
     languageOptions: { globals: globals.node },
   },
 

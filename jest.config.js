@@ -15,6 +15,7 @@ export default {
   ],
   coverageReporters: ['text', 'html', 'lcov'],
   coverageThreshold: {
-    global: { statements: 70, functions: 70, lines: 70 },
+    // La consigna pide 70 %; la pauta pide 90 % para CL. Jest falla bajo 90 %.
+    global: { statements: 90, functions: 90, lines: 90 },
   },
 }

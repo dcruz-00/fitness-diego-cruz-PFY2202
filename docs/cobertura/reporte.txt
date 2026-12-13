@@ -1,0 +1,43 @@
+---------------------------|---------|----------|---------|---------|-------------------
+File                       | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+---------------------------|---------|----------|---------|---------|-------------------
+All files                  |     100 |    98.97 |     100 |     100 |
+ src                       |     100 |      100 |     100 |     100 |
+  App.jsx                  |     100 |      100 |     100 |     100 |
+ src/api                   |     100 |      100 |     100 |     100 |
+  cliente.js               |     100 |      100 |     100 |     100 |
+  mensajes.js              |     100 |      100 |     100 |     100 |
+ src/componentes           |     100 |      100 |     100 |     100 |
+  BotonPlan.jsx            |     100 |      100 |     100 |     100 |
+  Cargando.jsx             |     100 |      100 |     100 |     100 |
+  DetallesGraphql.jsx      |     100 |      100 |     100 |     100 |
+  EtiquetaCategoria.jsx    |     100 |      100 |     100 |     100 |
+  FiltroCategoria.jsx      |     100 |      100 |     100 |     100 |
+  Layout.jsx               |     100 |      100 |     100 |     100 |
+  ListaEjercicios.jsx      |     100 |      100 |     100 |     100 |
+  MensajeError.jsx         |     100 |      100 |     100 |     100 |
+  TarjetaEntrenamiento.jsx |     100 |      100 |     100 |     100 |
+ src/graphql               |     100 |    83.33 |     100 |     100 |
+  cliente.js               |     100 |      100 |     100 |     100 |
+  consultas.js             |     100 |      100 |     100 |     100 |
+  errores.js               |     100 |    83.33 |     100 |     100 | 7
+ src/hooks                 |     100 |      100 |     100 |     100 |
+  usePeticion.js           |     100 |      100 |     100 |     100 |
+ src/mocks                 |     100 |      100 |     100 |     100 |
+  arranque.js              |     100 |      100 |     100 |     100 |
+  datos.js                 |     100 |      100 |     100 |     100 |
+  handlers.js              |     100 |      100 |     100 |     100 |
+  servidor.js              |     100 |      100 |     100 |     100 |
+ src/paginas               |     100 |      100 |     100 |     100 |
+  DetalleEntrenamiento.jsx |     100 |      100 |     100 |     100 |
+  ListaEntrenamientos.jsx  |     100 |      100 |     100 |     100 |
+  MiPlan.jsx               |     100 |      100 |     100 |     100 |
+  NoEncontrada.jsx         |     100 |      100 |     100 |     100 |
+ src/plan                  |     100 |      100 |     100 |     100 |
+  ProveedorPlan.jsx        |     100 |      100 |     100 |     100 |
+  almacenamiento.js        |     100 |      100 |     100 |     100 |
+  contexto.js              |     100 |      100 |     100 |     100 |
+  reductor.js              |     100 |      100 |     100 |     100 |
+ src/utilidades            |     100 |      100 |     100 |     100 |
+  formato.js               |     100 |      100 |     100 |     100 |
+---------------------------|---------|----------|---------|---------|-------------------

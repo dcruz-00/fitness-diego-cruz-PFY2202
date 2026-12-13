@@ -13,7 +13,8 @@
     "test:coverage": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage",
     "cy:open": "cypress open",
     "cy:run": "cypress run",
-    "test:e2e": "start-server-and-test dev http://localhost:5173 cy:run"
+    "test:e2e": "start-server-and-test dev http://localhost:5173 cy:run",
+    "cobertura:guardar": "node scripts/guardar-cobertura.js"
   },
   "dependencies": {
     "@apollo/client": "^4.3.9",
