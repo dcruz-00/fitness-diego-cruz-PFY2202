@@ -1,0 +1,52 @@
+# Revisa la calidad en cada push a main: linting, pruebas con cobertura
+# (Jest falla si baja del 90 %) y pruebas E2E con Cypress.
+name: Calidad
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lint-y-cobertura:
+    name: ESLint y Jest con cobertura
+    runs-on: ubuntu-latest
+    env:
+      # Este job no usa Cypress: se omite la descarga de su programa.
+      CYPRESS_INSTALL_BINARY: 0
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run test:coverage
+      - name: Guardar el reporte de cobertura
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reporte-cobertura
+          path: coverage/
+
+  e2e:
+    name: Cypress (E2E)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Instalar, levantar la app y correr Cypress
+        uses: cypress-io/github-action@v7
+        with:
+          start: npm run dev
+          wait-on: 'http://localhost:5173'
+      - name: Guardar capturas si alguna prueba falla
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: capturas-cypress
+          path: cypress/screenshots
